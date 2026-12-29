@@ -1,0 +1,364 @@
+/* ==========================
+   ОСНОВНЫЕ НАСТРОЙКИ
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef1ed;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+
+/* ==========================
+   КОНТЕЙНЕР ЧАТА
+========================== */
+
+.chat-container {
+    width: 100%;
+    max-width: 850px;
+    height: 90vh;
+    max-height: 850px;
+
+    background: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ==========================
+   ШАПКА
+========================== */
+
+.chat-header {
+    background: #173c32;
+    color: white;
+
+    display: flex;
+    align-items: center;
+
+    padding: 20px 25px;
+
+    gap: 15px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+
+    background: #d6b77a;
+    color: #173c32;
+
+    border-radius: 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.header-info {
+    flex: 1;
+}
+
+.header-info h1 {
+    font-size: 21px;
+    font-weight: 700;
+
+    margin-bottom: 5px;
+}
+
+.header-info p {
+    font-size: 13px;
+    color: #c3d4ca;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 13px;
+    color: #dce9df;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    background: #65d68b;
+    border-radius: 50%;
+}
+
+
+/* ==========================
+   ОБЛАСТЬ СООБЩЕНИЙ
+========================== */
+
+.chat-messages {
+    flex: 1;
+
+    padding: 25px;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    background: #f6f7f4;
+}
+
+
+/* Полоса прокрутки */
+
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #cbd5ce;
+    border-radius: 10px;
+}
+
+
+/* ==========================
+   СООБЩЕНИЯ
+========================== */
+
+.message {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    max-width: 85%;
+}
+
+.bot-message {
+    align-self: flex-start;
+}
+
+.user-message {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+
+/* Аватар */
+
+.avatar {
+    min-width: 36px;
+    height: 36px;
+
+    background: #173c32;
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* Содержимое сообщения */
+
+.message-content {
+    padding: 14px 17px;
+
+    border-radius: 13px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    word-wrap: break-word;
+}
+
+.bot-message .message-content {
+    background: white;
+    color: #26342e;
+
+    border: 1px solid #e6eae6;
+
+    border-top-left-radius: 3px;
+}
+
+.user-message .message-content {
+    background: #dcebdc;
+    color: #20372a;
+
+    border-top-right-radius: 3px;
+}
+
+.message-content p {
+    margin-bottom: 8px;
+}
+
+.message-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================
+   ПОЛЕ ВВОДА
+========================== */
+
+.chat-input-area {
+    display: flex;
+    align-items: center;
+
+    padding: 15px 20px;
+
+    background: white;
+
+    border-top: 1px solid #e8ece8;
+
+    gap: 12px;
+}
+
+.chat-input-area input {
+    flex: 1;
+
+    height: 48px;
+
+    border: 1px solid #dce3dc;
+    border-radius: 12px;
+
+    padding: 0 16px;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+.chat-input-area input:focus {
+    border-color: #527c68;
+    box-shadow: 0 0 0 3px rgba(82, 124, 104, 0.10);
+}
+
+.chat-input-area input::placeholder {
+    color: #a0aaa2;
+}
+
+
+/* Кнопка отправки */
+
+.chat-input-area button {
+    width: 48px;
+    height: 48px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #173c32;
+    color: white;
+
+    font-size: 21px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.chat-input-area button:hover {
+    background: #245644;
+    transform: scale(1.04);
+}
+
+.chat-input-area button:active {
+    transform: scale(0.96);
+}
+
+
+/* ==========================
+   НИЖНЯЯ ПОДПИСЬ
+========================== */
+
+.footer-note {
+    text-align: center;
+
+    padding: 10px;
+
+    background: white;
+
+    color: #a0aaa2;
+
+    font-size: 11px;
+
+    border-top: 1px solid #f0f1ef;
+}
+
+
+/* ==========================
+   АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ
+========================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 0;
+    }
+
+    .chat-container {
+        height: 100vh;
+        max-height: none;
+
+        border-radius: 0;
+    }
+
+    .chat-header {
+        padding: 15px;
+    }
+
+    .header-info h1 {
+        font-size: 18px;
+    }
+
+    .status {
+        font-size: 11px;
+    }
+
+    .chat-messages {
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 95%;
+    }
+
+    .message-content {
+        font-size: 13px;
+        padding: 12px;
+    }
+
+    .chat-input-area {
+        padding: 10px;
+    }
+}
