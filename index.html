@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Family — AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="chat-container">
+    <header class="chat-header">
+        <div class="logo">MK</div>
+        <div class="header-info">
+            <h1>MK Family</h1>
+            <p>Ваш персональный помощник</p>
+        </div>
+        <div class="status">
+            <span class="status-dot"></span>
+            Онлайн
+        </div>
+    </header>
+    <main class="chat-messages" id="chatMessages">
+        <div class="message bot-message">
+            <div class="avatar">MK</div>
+            <div class="message-content">
+                <p>
+                    Здравствуйте! Добро пожаловать в MK Family!
+                </p>
+                <p>
+                    Я помогу подобрать ресторан и блюда под ваши
+                    предпочтения и бюджет.
+                </p>
+                <p>
+                    Что бы вы хотели заказать сегодня?
+                </p>
+            </div>
+        </div>
+    </main>
+    <footer class="chat-input-area">
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Напишите сообщение..."
+            autocomplete="off"
+        >
+        <button id="sendButton" onclick="sendMessage()">
+            ➤
+        </button>
+    </footer>
+    <div class="footer-note">
+        MK Family AI Assistant
+    </div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
